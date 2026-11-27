@@ -9,18 +9,27 @@
   Третий язык в селекторе — System / English / <strong>Русский</strong>.
 </p>
 
+> [!IMPORTANT]
+> **Проект закрыт 27.11.2026: русский язык встроен в ZCode официально.**
+>
+> С ZCode **3.18.2** (13.11.2026) в приложении есть родная локаль `ru-RU` — включается в **Настройки → Язык → Русский**. Этот пак больше не нужен, поддержка прекращена.
+>
+> - **Не ставьте пак на ZCode 3.18 и новее.** Сборки в Releases сделаны из кода 3.14.3 и откатят приложение назад.
+> - Последний релиз — [v2.0.4](https://github.com/warment/zcode-ru/releases/tag/v2.0.4) для ZCode 3.14.3 (macOS arm64, Windows x64), без поддержки.
+> - **История.** Пак вышел 15.06.2026, полный словарь на 5 018 строк — к 30.08.2026. Запросы разработчику: [feedback#13](https://github.com/zai-org/feedback/issues/13), [feedback#151](https://github.com/zai-org/feedback/issues/151), [Discussion #425](https://github.com/zai-org/feedback/discussions/425). Был ли словарь пака использован в официальном переводе — неизвестно: в [списке изменений 3.18.2](https://zcode.z.ai/en/changelog) сообщество не упомянуто.
+
 <p align="center">
   <a href="https://github.com/warment/zcode-ru/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-7c3aed.svg" alt="MIT License">
   </a>
-  <a href="https://zcode.z.ai">
-    <img src="https://img.shields.io/badge/ZCode-любая_версия-7c3aed.svg" alt="ZCode any version">
+  <a href="https://github.com/warment/zcode-ru/releases">
+    <img src="https://img.shields.io/badge/ZCode-только_3.14.3-7c3aed.svg" alt="ZCode 3.14.3 only">
   </a>
   <a href="#translation">
     <img src="https://img.shields.io/badge/Перевод-100%25-22c55e.svg" alt="100% translated">
   </a>
   <a href="https://github.com/warment/zcode-ru/releases">
-    <img src="https://img.shields.io/badge/release-v2.0.0-7c3aed.svg" alt="v2.0.0">
+    <img src="https://img.shields.io/badge/release-v2.0.4-7c3aed.svg" alt="v2.0.4">
   </a>
 </p>
 
@@ -51,13 +60,12 @@ ZCode — Agentic Development Environment от Z.ai. Официально под
 
 ## Быстрый старт
 
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/warment/zcode-ru/v2.0.1/tools/install.sh)
-```
+Установка одной командой отключена: проект закрыт, в ZCode 3.18.2 и новее русский включается в настройках самого приложения.
 
-> **Важно:** закрой ZCode перед запуском — установщик не трогает запущенное приложение.
+<details>
+<summary>Как ставился пак (для истории)</summary>
 
-Установщик выполняет пять шагов:
+Скрипты `tools/install.sh` (macOS) и `tools/install.ps1` (Windows) выполняли пять шагов:
 
 | Шаг | Действие |
 | --- | --- |
@@ -81,6 +89,8 @@ bash install.sh --restore
 powershell -ExecutionPolicy Bypass -File install.ps1          # установка
 powershell -ExecutionPolicy Bypass -File install.ps1 -Restore # откат
 ```
+
+</details>
 
 ---
 
@@ -153,7 +163,7 @@ bash tools/apply.sh             # установка (сам дождётся з
 
 | Параметр | Значение |
 | --- | --- |
-| ZCode | любая версия. Перевод — надстройка над английским: что распозналось — на русском, что нет — английское слово. Новые строки апстрима показываются по-английски, «голых» ключей не бывает |
+| ZCode | сборки v2.0.4 — только 3.14.3 (macOS arm64, Windows x64). В 3.18.2+ русский встроен официально, пак не нужен; на новых версиях его asar откатывает код приложения назад |
 | ОС | macOS (arm64) · Windows 10/11 x64 (сборка из официального win-дистрибутива; на 3.14.3 протестирована macOS-сборка, win-сборка — та же кодовая база) |
 | Electron | 41.x |
 | Зависимости | `@electron/asar` (локально, через npm) |
@@ -182,13 +192,11 @@ bash tools/apply.sh   # проверь в ZCode
 
 <a name="english"></a>
 
-Unofficial community pack adding a **native third locale (`ru-RU`)** to the ZCode desktop app (macOS): **5,018 UI strings — 100% of the renderer corpus**, third entry in the language selector (System / English / Русский), English fallback for new upstream strings, translated built-in agent descriptions.
+> **Project closed on 27.11.2026.** Russian is built into ZCode officially since **3.18.2** (13.11.2026) — enable it under Settings → Language. This pack is no longer needed. Do not install it on ZCode 3.18 or newer: the builds are made from 3.14.3 code and will roll the app back. The pack shipped on 15.06.2026 with a full dictionary (5,018 strings) by 30.08.2026; whether it was used for the official translation is unknown — the 3.18.2 changelog does not mention the community.
 
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/warment/zcode-ru/v2.0.1/tools/install.sh)
-```
+Unofficial community pack that added a **native third locale (`ru-RU`)** to the ZCode desktop app (macOS): **5,018 UI strings — 100% of the renderer corpus**, third entry in the language selector (System / English / Русский), English fallback for new upstream strings, translated built-in agent descriptions.
 
-Restore: `bash install.sh --restore`. The installer backs up `app.asar`, patches it, re-signs the app ad-hoc and relaunches it. See [SAFETY.md](./SAFETY.md) for risks (signature, updates, TCC permissions). Not affiliated with Z.ai — see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+Restore (if the pack was installed earlier): `bash install.sh --restore`. The installer backs up `app.asar`, patches it, re-signs the app ad-hoc and relaunches it. See [SAFETY.md](./SAFETY.md) for risks (signature, updates, TCC permissions). Not affiliated with Z.ai — see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
 ---
 
